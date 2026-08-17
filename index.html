@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>NoteSpace</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+</head>
+
+<body>
+
+
+<!-- =================================
+     ЭКРАН ВХОДА
+================================= -->
+
+<section
+  id="loginScreen"
+  class="login-screen"
+>
+
+  <div class="login-card">
+
+    <div class="login-logo">
+      📝
+    </div>
+
+    <h1>
+      NoteSpace
+    </h1>
+
+    <p id="loginDescription">
+      Введите PIN-код
+    </p>
+
+
+    <div class="pin-input-wrap">
+
+      <input
+        id="pinInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="••••"
+        autocomplete="off"
+      >
+
+      <button
+        id="showPinButton"
+        type="button"
+        class="show-pin"
+      >
+        👁️
+      </button>
+
+    </div>
+
+
+    <button
+      id="loginButton"
+      class="login-button"
+      type="button"
+    >
+      🔐 Войти
+    </button>
+
+
+    <p
+      id="loginMessage"
+      class="login-message"
+    ></p>
+
+
+    <small class="login-help">
+      При первом запуске придумайте
+      4-значный PIN-код.
+    </small>
+
+  </div>
+
+</section>
+
+
+<!-- =================================
+     ОСНОВНОЕ ПРИЛОЖЕНИЕ
+================================= -->
+
+<div
+  id="mainApp"
+  class="app hidden"
+>
+
+
+  <!-- ШАПКА -->
+
+  <header class="header">
+
+    <div class="brand">
+
+      <div class="brand-icon">
+        📝
+      </div>
+
+      <div>
+
+        <span class="small-text">
+          Личный блокнот
+        </span>
+
+        <h1>
+          NoteSpace
+        </h1>
+
+      </div>
+
+    </div>
+
+
+    <div class="header-actions">
+
+      <button
+        id="themeButton"
+        class="icon-button"
+        type="button"
+      >
+        ☀️
+      </button>
+
+      <button
+        id="logoutButton"
+        class="icon-button logout-button"
+        type="button"
+      >
+        🚪
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- РЕЗЕРВНАЯ КОПИЯ -->
+
+  <section class="backup-card">
+
+    <div>
+
+      <span class="small-text">
+        Защита данных
+      </span>
+
+      <h2>
+        💾 Резервная копия
+      </h2>
+
+      <p>
+        Сохраните заметки в файл
+        и восстановите их позже.
+      </p>
+
+    </div>
+
+
+    <div class="backup-buttons">
+
+      <button
+        id="exportButton"
+        class="backup-save"
+        type="button"
+      >
+        💾 Сохранить файл
+      </button>
+
+
+      <button
+        id="importButton"
+        class="backup-open"
+        type="button"
+      >
+        📂 Открыть файл
+      </button>
+
+
+      <input
+        id="fileInput"
+        type="file"
+        accept=".json,application/json"
+        hidden
+      >
+
+    </div>
+
+  </section>
+
+
+  <!-- ПОИСК -->
+
+  <section class="search-section">
+
+    <div class="search-box">
+
+      <span>
+        🔎
+      </span>
+
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Поиск заметок..."
+      >
+
+    </div>
+
+  </section>
+
+
+  <!-- ПАПКИ -->
+
+  <section class="folders-section">
+
+    <div class="section-top">
+
+      <div>
+
+        <span class="small-text">
+          Организация
+        </span>
+
+        <h2>
+          📁 Папки
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <div class="folders-list">
+
+      <button
+        class="folder-card active"
+        data-folder="all"
+        type="button"
+      >
+
+        <span class="folder-icon">
+          🗂️
+        </span>
+
+        <span>
+          Все
+        </span>
+
+        <strong id="allFolderCount">
+          0
+        </strong>
+
+      </button>
+
+
+      <button
+        class="folder-card"
+        data-folder="personal"
+        type="button"
+      >
+
+        <span class="folder-icon">
+          👤
+        </span>
+
+        <span>
+          Личное
+        </span>
+
+        <strong id="personalFolderCount">
+          0
+        </strong>
+
+      </button>
+
+
+      <button
+        class="folder-card"
+        data-folder="work"
+        type="button"
+      >
+
+        <span class="folder-icon">
+          💼
+        </span>
+
+        <span>
+          Работа
+        </span>
+
+        <strong id="workFolderCount">
+          0
+        </strong>
+
+      </button>
+
+
+      <button
+        class="folder-card"
+        data-folder="finance"
+        type="button"
+      >
+
+        <span class="folder-icon">
+          💰
+        </span>
+
+        <span>
+          Финансы
+        </span>
+
+        <strong id="financeFolderCount">
+          0
+        </strong>
+
+      </button>
+
+
+      <button
+        class="folder-card"
+        data-folder="ideas"
+        type="button"
+      >
+
+        <span class="folder-icon">
+          💡
+        </span>
+
+        <span>
+          Идеи
+        </span>
+
+        <strong id="ideasFolderCount">
+          0
+        </strong>
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- ДИАГРАММА -->
+
+  <section class="chart-section">
+
+    <div class="section-top">
+
+      <div>
+
+        <span class="small-text">
+          Аналитика
+        </span>
+
+        <h2>
+          📊 Статистика
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <div class="chart-card">
+
+      <div class="donut-area">
+
+        <div
+          id="notesDonut"
+          class="donut-chart"
+        >
+
+          <div class="donut-hole">
+
+            <strong id="importantPercent">
+              0%
+            </strong>
+
+            <span>
+              важных
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="chart-info">
+
+        <div class="chart-row">
+
+          <div class="chart-name">
+
+            <span class="dot green-dot"></span>
+
+            Важные
+
+          </div>
+
+          <strong id="chartImportant">
+            0%
+          </strong>
+
+        </div>
+
+
+        <div class="chart-row">
+
+          <div class="chart-name">
+
+            <span class="dot white-dot"></span>
+
+            Обычные
+
+          </div>
+
+          <strong id="chartNormal">
+            0%
+          </strong>
+
+        </div>
+
+
+        <div class="chart-row">
+
+          <div class="chart-name">
+
+            <span class="dot black-dot"></span>
+
+            Архив
+
+          </div>
+
+          <strong id="chartArchive">
+            0%
+          </strong>
+
+        </div>
+
+
+        <div class="chart-total">
+
+          Всего:
+
+          <strong id="chartTotal">
+            0
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- РЕДАКТОР -->
+
+  <section class="editor-card">
+
+    <div class="editor-header">
+
+      <div>
+
+        <span class="small-text">
+          Редактор
+        </span>
+
+        <h2 id="editorHeading">
+          ✍️ Новая заметка
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <input
+      id="noteTitle"
+      class="title-input"
+      type="text"
+      maxlength="100"
+      placeholder="Название заметки"
+    >
+
+
+    <textarea
+      id="noteText"
+      maxlength="5000"
+      rows="7"
+      placeholder="Напишите текст заметки..."
+    ></textarea>
+
+
+    <div class="editor-options">
+
+      <div class="field">
+
+        <label>
+          Папка
+        </label>
+
+        <select id="noteFolder">
+
+          <option value="personal">
+            👤 Личное
+          </option>
+
+          <option value="work">
+            💼 Работа
+          </option>
+
+          <option value="finance">
+            💰 Финансы
+          </option>
+
+          <option value="ideas">
+            💡 Идеи
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="field">
+
+        <label>
+          Цвет
+        </label>
+
+        <select id="noteColor">
+
+          <option value="default">
+            ⚫ Стандартный
+          </option>
+
+          <option value="blue">
+            🔵 Синий
+          </option>
+
+          <option value="green">
+            🟢 Зелёный
+          </option>
+
+          <option value="yellow">
+            🟡 Жёлтый
+          </option>
+
+          <option value="purple">
+            🟣 Фиолетовый
+          </option>
+
+          <option value="red">
+            🔴 Красный
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+    <div class="check-row">
+
+      <label class="check-option">
+
+        <input
+          id="importantCheckbox"
+          type="checkbox"
+        >
+
+        ⭐ Важная
+
+      </label>
+
+
+      <label class="check-option">
+
+        <input
+          id="pinnedCheckbox"
+          type="checkbox"
+        >
+
+        📌 Закрепить
+
+      </label>
+
+    </div>
+
+
+    <div class="editor-footer">
+
+      <span id="characterCount">
+        0 / 5000
+      </span>
+
+
+      <div class="editor-buttons">
+
+        <button
+          id="cancelButton"
+          class="secondary-button hidden"
+          type="button"
+        >
+          Отмена
+        </button>
+
+
+        <button
+          id="saveNoteButton"
+          class="primary-button"
+          type="button"
+        >
+          + Добавить заметку
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- СПИСОК -->
+
+  <section class="notes-section">
+
+    <div class="section-top">
+
+      <div>
+
+        <span class="small-text">
+          Ваши записи
+        </span>
+
+        <h2 id="notesHeading">
+          Все заметки
+        </h2>
+
+      </div>
+
+
+      <span
+        id="notesCount"
+        class="count-badge"
+      >
+        0
+      </span>
+
+    </div>
+
+
+    <div
+      id="notesList"
+      class="notes-grid"
+    ></div>
+
+  </section>
+
+</div>
+
+
+<!-- НИЖНЕЕ МЕНЮ -->
+
+<nav
+  id="bottomNav"
+  class="bottom-nav hidden"
+>
+
+  <button
+    class="nav-button active"
+    data-page="all"
+    type="button"
+  >
+    <span>🏠</span>
+    <small>Главная</small>
+  </button>
+
+
+  <button
+    class="nav-button"
+    data-page="important"
+    type="button"
+  >
+    <span>⭐</span>
+    <small>Важные</small>
+  </button>
+
+
+  <button
+    class="nav-button"
+    data-page="pinned"
+    type="button"
+  >
+    <span>📌</span>
+    <small>Закреп.</small>
+  </button>
+
+
+  <button
+    class="nav-button"
+    data-page="archive"
+    type="button"
+  >
+    <span>📦</span>
+    <small>Архив</small>
+  </button>
+
+</nav>
+
+
+<div
+  id="toast"
+  class="toast"
+>
+  Готово
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
